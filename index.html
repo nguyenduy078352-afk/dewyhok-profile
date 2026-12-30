@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Thanh Duy</title>
+<meta name="description" content="welcome to my profile">
+<link rel="icon" href="avatar.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;overflow:hidden}
+body{font-family:"Be Vietnam Pro",system-ui,sans-serif;color:#fff;background:#0b1220}
+#bg{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.shade{position:fixed;inset:0;z-index:1;background:linear-gradient(180deg,rgba(5,10,25,.25),rgba(5,10,25,.05) 40%,rgba(5,10,25,.45));pointer-events:none}
+#spark{position:fixed;inset:0;z-index:2;pointer-events:none}
+#enter{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;gap:14px;align-items:center;justify-content:center;background:rgba(8,14,30,.35);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);cursor:pointer;transition:opacity .7s}
+#enter.hide{opacity:0;pointer-events:none}
+#enter .big{font-size:clamp(26px,5vw,44px);font-weight:800;letter-spacing:.5px;text-shadow:0 2px 24px rgba(120,200,255,.8)}
+#enter .tap{font-size:14px;opacity:.85;animation:pulse 1.8s infinite}
+@keyframes pulse{0%,100%{opacity:.45}50%{opacity:1}}
+main{position:relative;z-index:3;height:100%;display:flex;align-items:center;padding:24px}
+.card{width:min(560px,100%);border-radius:26px;overflow:hidden;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.28);backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3);box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.banner{height:120px;background:url(poster-pc.jpg) center/cover}
+.body{padding:0 26px 24px}
+.avaRow{display:flex;align-items:flex-end;gap:16px;margin-top:-44px}
+.avaWrap{position:relative;flex:none}
+.ava{width:92px;height:92px;border-radius:50%;object-fit:cover;border:3px solid rgba(190,230,255,.95);box-shadow:0 0 26px rgba(110,200,255,.85)}
+.dot{position:absolute;right:4px;bottom:6px;width:20px;height:20px;border-radius:50%;background:#3ba55d;border:3px solid rgba(20,30,50,.9)}
+h1{font-size:clamp(30px,6vw,42px);font-weight:800;line-height:1.05;text-shadow:0 2px 18px rgba(0,0,0,.45)}
+.user{margin-top:4px;font-size:14px;opacity:.85;cursor:pointer;background:none;border:none;color:#fff;font:inherit;padding:0}
+.user:hover{opacity:1;text-decoration:underline}
+.owner{display:inline-block;margin-top:12px;font-size:11px;font-weight:700;letter-spacing:1.5px;padding:4px 10px;border-radius:999px;background:rgba(140,210,255,.25);border:1px solid rgba(180,230,255,.5)}
+.quote{margin-top:14px;font-size:15px;font-style:italic;line-height:1.55;text-shadow:0 1px 10px rgba(0,0,0,.5)}
+.bio{margin-top:8px;font-size:13.5px;opacity:.88;line-height:1.6}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px;padding-top:16px;border-top:1px solid rgba(255,255,255,.25);font-size:13px;line-height:1.65}
+.cols b{display:block;font-size:11px;letter-spacing:1.4px;opacity:.75;margin-bottom:4px}
+.sub{margin-top:16px;border-radius:16px;padding:13px 16px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.22);display:flex;align-items:center;gap:12px;font-size:13.5px}
+.sub .ic{font-size:20px}
+.music{margin-top:12px;border-radius:16px;padding:12px 16px;background:rgba(10,18,38,.28);border:1px solid rgba(255,255,255,.2);display:flex;align-items:center;gap:14px}
+.eq{display:flex;align-items:flex-end;gap:3px;height:22px;cursor:pointer;background:none;border:none;padding:0}
+.eq i{width:4px;border-radius:2px;background:#bfe6ff;height:6px}
+.playing .eq i{animation:eq 0.9s ease-in-out infinite alternate}
+.playing .eq i:nth-child(2){animation-delay:.2s}.playing .eq i:nth-child(3){animation-delay:.4s}.playing .eq i:nth-child(4){animation-delay:.1s}
+@keyframes eq{from{height:5px}to{height:22px}}
+.music .t{font-size:13.5px;font-weight:600}
+.music .s{font-size:12px;opacity:.75}
+.socials{display:flex;gap:22px;justify-content:center;margin-top:20px}
+.socials a{color:#fff;opacity:.92;transition:.2s}
+.socials a:hover{opacity:1;transform:translateY(-2px);filter:drop-shadow(0 0 8px rgba(150,220,255,.9))}
+.socials svg{width:26px;height:26px;fill:currentColor;display:block}
+#toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);z-index:30;background:rgba(10,20,40,.75);border:1px solid rgba(255,255,255,.3);backdrop-filter:blur(10px);padding:9px 18px;border-radius:999px;font-size:13px;opacity:0;transition:.35s;pointer-events:none}
+#toast.show{opacity:1;transform:translateX(-50%)}
+#yt{position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;left:-10px;bottom:-10px}
+@media(min-width:900px){
+  main{justify-content:flex-start;padding-left:7vw}
+  .banner{height:140px}
+}
+@media(max-width:899px){
+  main{justify-content:center;padding:16px}
+  .banner{height:96px;background-image:url(bg-frame.jpg)}
+  .cols{grid-template-columns:1fr 1fr;gap:10px}
+}
+</style>
+</head>
+<body>
+<video id="bg" autoplay muted loop playsinline poster="poster-pc.jpg"></video>
+<div class="shade"></div>
+<canvas id="spark"></canvas>
+
+<div id="enter">
+  <div class="big">Thanh Duy</div>
+  <div class="tap">Chạm để vào</div>
+</div>
+
+<main>
+  <section class="card">
+    <div class="banner"></div>
+    <div class="body">
+      <div class="avaRow">
+        <div class="avaWrap"><img class="ava" src="avatar.webp" alt="Thanh Duy"><span class="dot"></span></div>
+        <div>
+          <h1>Thanh Duy</h1>
+          <button class="user" id="copyUser" title="Bấm để copy">@thduyntd0803</button>
+        </div>
+      </div>
+      <span class="owner">OWNER</span>
+      <p class="quote">“Tất cả những điều vĩ đại đều bắt đầu từ lúc một mình.”</p>
+      <p class="bio">Sinh viên Tự động hóa · mê PLC với Wuthering Waves • Valorant<br>TP. Hồ Chí Minh · Việt Nam · chilling</p>
+      <div class="cols">
+        <div><b>ĐANG HỌC</b>Tự động hóa<br>PLC / HMI / SCADA<br>English mỗi ngày</div>
+        <div><b>ĐANG CHƠI</b>Wuthering Waves<br>Honor of Kings<br>Valorant</div>
+      </div>
+      <div class="sub"><span class="ic">🎮</span><div><b>HoK Creator</b><br><span style="opacity:.8">Highlight mỗi tuần · #hokstudio</span></div></div>
+      <div class="music" id="musicBar">
+        <button class="eq" id="eqBtn" title="Bật / tắt nhạc"><i></i><i></i><i></i><i></i></button>
+        <div><div class="t">Against the Tide</div><div class="s">Cartethyia EP · Forts</div></div>
+      </div>
+      <nav class="socials">
+        <a href="https://www.facebook.com/share/19xNfUBUQg/" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2-.1-2 0-3.4 1.2-3.4 3.5V11H8.5v3H11v7h2.5z"/></svg></a>
+        <a href="https://www.tiktok.com/@thduyntd0803" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24"><path d="M16.6 3c.4 2 1.8 3.6 3.9 3.9v3c-1.5 0-2.9-.5-3.9-1.3v6.6c0 3.4-2.4 5.8-5.7 5.8A5.6 5.6 0 0 1 5.2 15c0-3.2 2.6-5.7 6-5.5v3.1c-1.6-.3-3 .8-3 2.4 0 1.4 1.1 2.5 2.6 2.5 1.6 0 2.7-1.1 2.7-3V3h3.1z"/></svg></a>
+        <a href="https://share.google/S8sCzBzyXzj2exWjl" target="_blank" rel="noopener" aria-label="How It's Wired"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.4 1 2.3h6c0-.9.4-1.8 1-2.3A7 7 0 0 0 12 2zM9 19h6v1a2 2 0 0 1-2 2h-2a2 2 0 0 1-2-2v-1z"/></svg></a>
+      </nav>
+    </div>
+  </section>
+</main>
+
+<div id="toast">Đã copy @thduyntd0803</div>
+<div id="yt"></div>
+
+<script>
+const bg=document.getElementById('bg');
+function pickBg(){
+  const portrait=innerHeight>innerWidth;
+  const src=portrait?'bg-phone.mp4':'bg-pc.mp4';
+  if(!bg.src.endsWith(src)){bg.src=src;bg.poster=portrait?'bg-frame.jpg':'poster-pc.jpg';bg.play().catch(()=>{});}
+}
+pickBg();addEventListener('resize',pickBg);
+
+let player,playing=false;
+const tag=document.createElement('script');tag.src='https://www.youtube.com/iframe_api';document.head.appendChild(tag);
+function onYouTubeIframeAPIReady(){
+  player=new YT.Player('yt',{videoId:'uD1_4iNY0tA',playerVars:{loop:1,playlist:'uD1_4iNY0tA',controls:0},
+    events:{onStateChange:e=>{playing=e.data===YT.PlayerState.PLAYING;document.getElementById('musicBar').classList.toggle('playing',playing);}}});
+}
+document.getElementById('enter').addEventListener('click',function(){
+  this.classList.add('hide');bg.play().catch(()=>{});
+  if(player&&player.playVideo)player.playVideo();
+});
+document.getElementById('eqBtn').addEventListener('click',()=>{
+  if(!player)return;playing?player.pauseVideo():player.playVideo();
+});
+document.getElementById('copyUser').addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText('@thduyntd0803');}catch(e){}
+  const t=document.getElementById('toast');t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1600);
+});
+const c=document.getElementById('spark'),x=c.getContext('2d');let W,H,ps=[];
+function size(){W=c.width=innerWidth;H=c.height=innerHeight;
+  ps=Array.from({length:70},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.8+.4,s:Math.random()*.35+.08,p:Math.random()*6.28}));}
+size();addEventListener('resize',size);
+(function draw(t){x.clearRect(0,0,W,H);
+  for(const p of ps){p.y-=p.s;if(p.y<-4){p.y=H+4;p.x=Math.random()*W;}
+    const a=.35+.65*Math.abs(Math.sin(t/700+p.p));
+    x.beginPath();x.arc(p.x,p.y,p.r,0,6.28);x.fillStyle=`rgba(210,240,255,${a})`;x.shadowBlur=8;x.shadowColor='#9fdcff';x.fill();}
+  requestAnimationFrame(draw);})(0);
+</script>
+</body>
+</html>
