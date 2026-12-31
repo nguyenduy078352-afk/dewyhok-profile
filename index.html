@@ -122,12 +122,12 @@ pickBg();addEventListener('resize',pickBg);
 let player,playing=false;
 const tag=document.createElement('script');tag.src='https://www.youtube.com/iframe_api';document.head.appendChild(tag);
 function onYouTubeIframeAPIReady(){
-  player=new YT.Player('yt',{videoId:'uD1_4iNY0tA',playerVars:{loop:1,playlist:'uD1_4iNY0tA',controls:0},
+  player=new YT.Player('yt',{videoId:'uD1_4iNY0tA',playerVars:{loop:1,playlist:'uD1_4iNY0tA',controls:0,autoplay:1,mute:1,playsinline:1},
     events:{onStateChange:e=>{playing=e.data===YT.PlayerState.PLAYING;document.getElementById('musicBar').classList.toggle('playing',playing);}}});
 }
 document.getElementById('enter').addEventListener('click',function(){
   this.classList.add('hide');bg.play().catch(()=>{});
-  if(player&&player.playVideo)player.playVideo();
+  if(player&&player.playVideo){player.unMute();player.setVolume(100);player.playVideo();}
 });
 document.getElementById('eqBtn').addEventListener('click',()=>{
   if(!player)return;playing?player.pauseVideo():player.playVideo();
